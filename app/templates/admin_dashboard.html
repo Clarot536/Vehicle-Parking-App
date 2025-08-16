@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f9f9f9;
+            font-family: system-ui, sans-serif;
+            color: #333;
+        }
+
+        .page-header {
+            margin-bottom: 2.5rem;
+        }
+
+        .admin-actions {
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .admin-actions .btn {
+            flex-grow: 1;
+            min-width: 180px;
+        }
+
+        .card {
+            border-radius: 6px;
+        }
+
+        .card-header {
+            font-weight: 600;
+            background-color: #f0f0f0;
+        }
+
+        .alert p {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container py-5">
+    <div class="page-header">
+        <h2>Admin Dashboard</h2>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="alert alert-info">
+                {% for msg in messages %}
+                    <p>{{ msg }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <div class="admin-actions">
+        <a href="{{ url_for('app.add_lot') }}" class="btn btn-outline-primary">➕ Add New Lot</a>
+        <a href="{{ url_for('app.view_all_reservations') }}" class="btn btn-outline-secondary">📋 View All Reservations</a>
+        <a href="{{ url_for('app.logout') }}" class="btn btn-outline-danger ms-auto">Logout</a>
+    </div>
+
+    {% if lots %}
+        {% for lot in lots %}
+            <div class="card mb-4 shadow-sm">
+                <div class="card-header">
+                    {{ lot.name }} – {{ lot.location }}
+                </div>
+                <div class="card-body">
+                    <div><strong>Total Spots:</strong> {{ lot.spots|length }}</div>
+                    <div><strong>Free Spots:</strong> {{ lot.spots|selectattr('is_occupied', 'equalto', False)|list|length }}</div>
+                    <div><strong>Occupied Spots:</strong> {{ lot.spots|selectattr('is_occupied', 'equalto', True)|list|length }}</div>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="alert alert-warning text-center">No parking lots added yet.</div>
+    {% endif %}
+
+    {% if users %}
+        <div class="card mt-5 shadow-sm">
+            <div class="card-header">📇 Registered Users</div>
+            <div class="card-body p-0">
+                <table class="table table-striped m-0">
+                    <thead>
+                        <tr class="table-secondary">
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Role</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in users %}
+                            <tr>
+                                <td>{{ user.id }}</td>
+                                <td>{{ user.username }}</td>
+                                <td>{{ user.role }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>

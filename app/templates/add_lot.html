@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Parking Lot</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <h2 class="mb-4">Add New Parking Lot</h2>
+
+    <form method="POST" action="{{ url_for('app.add_lot') }}">
+        <div class="mb-3">
+            <label for="name" class="form-label">Lot Name</label>
+            <input type="text" name="name" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="location" class="form-label">Lot Location</label>
+            <input type="text" name="location" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="number_of_spots" class="form-label">Number of Spots</label>
+            <input type="number" name="number_of_spots" class="form-control" required min="1">
+        </div>
+
+        <button type="submit" class="btn btn-primary">Add Lot with Spots</button>
+    </form>
+
+    <a href="{{ url_for('app.dashboard') }}" class="btn btn-secondary mt-3">Back to Dashboard</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Smart Parking System{% endblock %}
+
+{% block content %}
+<div class="container mt-5 text-center">
+    <h1 class="display-5 mb-4">Welcome to the Smart Parking System</h1>
+    
+    <p class="lead">
+        Developed as part of my MAD-1 at IIT Madras.<br>
+        Student ID: 23f2000946
+    </p>
+
+    <p class="mt-4">
+        This web-based application allows registered users to reserve parking spots in different lots. Admins can manage lots, monitor usage, and track entry/exit timestamps in real-time.
+    </p>
+
+    <div class="mt-5">
+        <a href="{{ url_for('app.login') }}" class="btn btn-primary btn-lg me-3">Login</a>
+        <a href="{{ url_for('app.register') }}" class="btn btn-outline-secondary btn-lg">Register</a>
+    </div>
+    <br>
+    <br>
+    <img src="{{ url_for('static', filename='images/DB.png') }}" alt="DB Image">
+</div>
+{% endblock %}

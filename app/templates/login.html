@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block title %}Login - Parking App{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        background: #fafafa;
+        font-family: system-ui, sans-serif;
+        color: #222;
+    }
+
+    .login-wrapper {
+        max-width: 360px;
+        margin: 10vh auto;
+        padding: 2rem 1rem;
+    }
+
+    h2 {
+        text-align: left;
+        font-size: 1.8rem;
+        margin-bottom: 1.5rem;
+        font-weight: 500;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+    }
+
+    input {
+        width: 100%;
+        padding: 0.6rem 0.8rem;
+        margin-bottom: 1.2rem;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 1rem;
+    }
+
+    button {
+        width: 100%;
+        padding: 0.7rem;
+        background: #111;
+        color: #fff;
+        border: none;
+        font-size: 1rem;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #333;
+    }
+</style>
+
+<div class="login-wrapper">
+    <h2>Sign in to Parking App</h2>
+    <form method="POST">
+        <label for="username">Username</label>
+        <input type="text" name="username" id="username" required>
+
+        <label for="password">Password</label>
+        <input type="password" name="password" id="password" required>
+
+        <button type="submit">Login</button>
+    </form>
+</div>
+{% endblock %}
