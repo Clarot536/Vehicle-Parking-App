@@ -46,6 +46,8 @@
                     Entry: {{ res.entry_time.strftime('%Y-%m-%d %H:%M:%S') if res.entry_time else "N/A" }} <br>
                     {% if res.exit_time %}
                         Exit: {{ res.exit_time.strftime('%Y-%m-%d %H:%M:%S') }}
+                    {% else %}
+                        Cost: ${{ '%.2f' | format(res.curr_cost) }}
                     {% endif %}
                 </li>
             {% endfor %}
@@ -82,6 +84,7 @@
     {% endfor %}
 
     <a href="{{ url_for('app.logout') }}" class="btn btn-danger">Logout</a>
+    <a href="{{ url_for('app.dashboard') }}" class="btn btn-secondary mt-3">Back to Dashboard</a>
 </div>
 
 </body>

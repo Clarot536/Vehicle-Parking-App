@@ -31,6 +31,9 @@ def register():
             password=request.form['password'],
             role=request.form['role']
         )
+        user = User.query.filter_by(username=new_user.username).first()
+        if(user):
+            return render_template('register.html')
         db.session.add(new_user)
         db.session.commit()
         flash('User registered. Please log in.')
@@ -53,6 +56,9 @@ def dashboard():
     else:
         lots = ParkingLot.query.all()
         user_reservations = Reservation.query.filter_by(user_id=current_user.id).all()
+        for res in user_reservations:
+            duration = (datetime.utcnow() - res.entry_time).total_seconds() / 3600
+            res.curr_cost = round(duration * res.spot.lot.price, 2)
         return render_template('user_dashboard.html', user=current_user, lots=lots, reservations=user_reservations)
 
 
@@ -65,6 +71,7 @@ def add_lot():
     if request.method == 'POST':
         name = request.form['name']
         location = request.form['location']
+        price = request.form['price']
         try:
             num_spots = int(request.form['number_of_spots'])
             if num_spots < 1:
@@ -74,7 +81,7 @@ def add_lot():
             flash("Invalid number of spots.")
             return redirect(url_for('app.add_lot'))
 
-        new_lot = ParkingLot(name=name, location=location)
+        new_lot = ParkingLot(name=name, location=location, price=price)
         db.session.add(new_lot)
         db.session.commit()
         for i in range(1, num_spots + 1):
@@ -141,4 +148,7 @@ def view_all_reservations():
         return "Access Denied", 403
 
     reservations = Reservation.query.all()
+    for res in reservations:
+            duration = (datetime.utcnow() - res.entry_time).total_seconds() / 3600
+            res.curr_cost = round(duration * res.spot.lot.price, 2)
     return render_template('admin_reservations.html', reservations=reservations, user=current_user)
